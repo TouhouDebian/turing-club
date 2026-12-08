@@ -1,32 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
+import { localLinks, schoolWebsiteIcon } from "../constants/local-links";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { url } from "../utils/url-utils";
 
-const localSchoolIcon = url("/links/tianyi-high-school.png");
+const localSchoolIcon = url(schoolWebsiteIcon);
 const externalSchoolIcon = url("/links/tianjin-no4-high-school.png");
-
-const localLinks = [
-	{
-		titleZh: "本校官网",
-		titleEn: "School Website",
-		descriptionZh: "江苏省天一中学官方信息发布入口。",
-		descriptionEn:
-			"The official information portal of Jiangsu Tianyi High School.",
-		url: "https://www.tyzx.com.cn/",
-		displayUrl: "www.tyzx.com.cn",
-		iconSrc: localSchoolIcon,
-	},
-	{
-		titleZh: "学校非官方维基",
-		titleEn: "Unofficial School Wiki",
-		descriptionZh: "由同学共同维护的非官方知识库。",
-		descriptionEn: "An unofficial knowledge base maintained by students.",
-		url: "https://wiki.tyzx.org/",
-		displayUrl: "wiki.tyzx.org",
-		iconSrc: localSchoolIcon,
-	},
-];
 
 const externalSchoolLinks = [
 	{
@@ -52,7 +31,7 @@ const externalSchoolLinks = [
 ];
 
 const randomFriendUrls = [
-	...localLinks.map((link) => link.url),
+	...localLinks.map((link) => link.href),
 	...externalSchoolLinks.map((link) => link.url),
 ];
 ---
@@ -113,11 +92,11 @@ const randomFriendUrls = [
 							<span class="lang-zh">本校相关</span>
 							<span class="lang-en">Tianyi High School</span>
 						</h2>
-						<p class="lang-zh">本校官网与同学维护的非官方维基。</p>
-						<p class="lang-en">Official and student-maintained resources for our school.</p>
+						<p class="lang-zh">本校官网、非官方维基和教师与课程评价。</p>
+						<p class="lang-en">School website, unofficial wiki, and teacher and course reviews.</p>
 						<div class="friend-url">
-							<span class="lang-zh">2 个站点</span>
-							<span class="lang-en">2 sites</span>
+							<span class="lang-zh">{localLinks.length} 个站点</span>
+							<span class="lang-en">{localLinks.length} {localLinks.length === 1 ? "site" : "sites"}</span>
 						</div>
 					</div>
 					<div class="friend-arrow" aria-hidden="true">
