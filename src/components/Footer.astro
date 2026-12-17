@@ -1,6 +1,7 @@
 ---
 
 import { profileConfig } from "../config";
+import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
 ---
@@ -17,8 +18,8 @@ const currentYear = new Date().getFullYear();
             <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://github.com/saicaca/fuwari">Fuwari</a>
         </div>
         <div class="flex flex-nowrap items-center justify-center gap-x-1.5 sm:gap-x-4 mt-4 text-sm font-medium whitespace-nowrap" aria-label="网站备案信息">
-            <a class="transition inline-flex items-center gap-1 sm:gap-1.5 hover:text-[var(--primary)] focus-visible:text-[var(--primary)]" href="https://icp.gov.moe/?keyword=20261912" target="_blank" rel="noopener noreferrer">
-                <img class="size-3.5 object-contain" src="https://icp.gov.moe/favicon.ico" alt="" loading="lazy" decoding="async">
+            <a class="transition inline-flex items-center gap-1 sm:gap-1.5 hover:text-[var(--primary)] focus-visible:text-[var(--primary)]" href="https://icp.gov.moe/20261912.html" target="_blank" rel="noopener noreferrer">
+                <img class="size-3.5 object-contain" src={url("moe-icp.svg")} alt="" loading="lazy" decoding="async">
                 <span>萌ICP备20261912号</span>
             </a>
             <span class="opacity-50" aria-hidden="true">｜</span>
