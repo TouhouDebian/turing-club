@@ -26,11 +26,9 @@ const style = Astro.props.style;
             ))}
         </div>
     </div>
-    <a href={url("/tags/")} class="btn-regular group mt-3 w-full h-10 rounded-lg gap-2 text-sm font-bold active:scale-95">
-        <Icon name="material-symbols:tag-rounded" class="text-xl" />
-        <span class="lang-zh">全部标签</span><span class="lang-en">All tags</span>
-        <span class="rounded-md bg-[var(--card-bg)] text-[var(--primary)] px-1.5 py-0.5 text-xs">{tags.length}</span>
-        <Icon name="material-symbols:chevron-right-rounded" class="text-xl transition-transform group-hover:translate-x-1" />
+    <a href={url("/tags/")} class="btn-plain mt-1 w-full h-9 rounded-lg gap-2 !text-[var(--primary)] font-medium">
+        <Icon name="material-symbols:more-horiz" class="text-[1.75rem]" />
+        <span class="lang-zh">更多</span><span class="lang-en">More</span>
     </a>
 </WidgetLayout>
 
