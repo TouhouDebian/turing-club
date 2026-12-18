@@ -4,6 +4,8 @@ import { getTagList } from "../utils/content-utils";
 import { getTagUrl } from "../utils/url-utils";
 
 const tags = await getTagList();
+const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
+const maxCount = topTags[0]?.count ?? 1;
 ---
 
 <MainGridLayout title="标签 / Tags">
@@ -26,4 +28,30 @@ const tags = await getTagList();
             </a>
         ))}
     </div>
+    {topTags.length > 0 && (
+        <section class="card-base px-5 sm:px-8 py-6 mt-4">
+            <h2 class="text-lg font-bold text-75 mb-4">Top 10</h2>
+            <ol class="flex flex-col gap-3">
+                {topTags.map(({ name, count }, index) => (
+                    <li>
+                        <a href={getTagUrl(name)} class="group flex items-center gap-3 rounded-lg px-3 py-2 -mx-3 transition-colors hover:bg-[var(--btn-regular-bg)]">
+                            <span class="w-5 shrink-0 text-right text-sm font-bold text-[var(--primary)]">{index + 1}</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="truncate text-sm font-medium text-50 transition-colors group-hover:text-[var(--primary)]">#{name}</span>
+                                    <span class="shrink-0 text-xs text-[var(--primary)]">
+                                        <span class="lang-zh">{count} 篇文章</span>
+                                        <span class="lang-en">{count} {count === 1 ? "post" : "posts"}</span>
+                                    </span>
+                                </div>
+                                <div aria-hidden="true" class="h-2 rounded-full bg-[var(--btn-regular-bg)]">
+                                    <div class="h-full rounded-full bg-[var(--primary)]" style={{ width: (count / maxCount) * 100 + "%" }}></div>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    )}
 </MainGridLayout>
