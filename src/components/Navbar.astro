@@ -26,6 +26,7 @@ function getEnglishName(name: string) {
 		主页: "Home",
 		归档: "Archive",
 		关于: "About",
+		标签: "Tags",
 		友链: "Links",
 		留言: "Guestbook",
 	};
@@ -44,10 +45,10 @@ function getEnglishName(name: string) {
                 <span class="lang-en">{siteConfig.subtitle}</span>
             </div>
         </a>
-        <div class="hidden md:flex">
+        <div class="hidden lg:flex">
             {links.map((l) => {
                 return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
+                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-2 xl:px-4 active:scale-95"
                 >
                     <div class="flex items-center">
                         <span class="lang-zh">{l.name}</span>
@@ -69,7 +70,7 @@ function getEnglishName(name: string) {
             )}
             <!-- @ts-ignore Astro check treats this client directive as a Svelte prop. -->
             <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
-            <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
+            <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 lg:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
             </button>
         </div>
