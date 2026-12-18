@@ -188,23 +188,19 @@ const voiceData = Object.fromEntries(
 		width: clamp(150px, 15vw, 230px);
 		height: clamp(225px, 24.5vw, 345px);
 		pointer-events: none;
-		opacity: 0.78;
 		transform: translateY(0.75rem);
 		touch-action: none;
 		user-select: none;
-		transition:
-			opacity 0.35s ease,
-			transform 0.35s ease;
+		transition: transform 0.35s ease;
 	}
 
 	#live2d-widget.live2d-dragging,
 	#live2d-widget.live2d-ready {
-		opacity: 0.92;
 		transform: translateY(0);
 	}
 
 	#live2d-widget.live2d-dragging {
-		transition: opacity 0.2s ease;
+		transition: none;
 	}
 
 	#live2d-widget.live2d-tapped {
