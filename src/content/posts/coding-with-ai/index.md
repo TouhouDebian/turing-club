@@ -1,6 +1,6 @@
 ---
 title: "用 AI 写代码几个月后，我到底学会了什么 / What I Learned After a Few Months of Coding with AI"
-author: "TouhouDebian"
+author: "2024届 Bob Gong / Class of 2024 Bob Gong"
 published: 2026-12-24
 description: "我到现在也没有系统地学过 Rust，但我的服务器已经用 Rust 跑了一个多月了。轮到自己写 AP CSA 作业，还是会被一道 Java 数组题卡住。 / My server has been running on Rust for over a month, but I still get stuck on Java array problems in AP CSA."
 image: "./cover.png"
